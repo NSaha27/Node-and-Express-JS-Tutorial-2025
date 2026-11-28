@@ -1,0 +1,36 @@
+<%- include("header.ejs") %>
+  <main>
+    <% if(message){ %>
+      <div class="flash-message"><%= message %></div>  
+    <% } %>
+    <h1>Create Post</h1>
+    <p>*enter the following -</p>
+    <div>
+      <form action="/post/create-post" method="post">
+        <div>
+          <label for="">Your Name</label><br>
+          <input type="text" name="name" id="">
+        </div>
+        <div>
+          <label for="">Your Email Id</label><br>
+          <input type="email" name="email" id="">
+        </div>
+        <div>
+          <label for="">Post Title</label><br>
+          <input type="text" name="post_title" id="">
+        </div>
+        <div>
+          <label for="">Post Description</label><br>
+          <input type="text" name="post_description" id="">
+        </div>
+        <div>
+          <label for="">Post Image</label><br>
+          <input type="text" name="post_image" id="">
+        </div>
+        <div>
+          <button type="submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </main>
+<%- include("footer.ejs") %>

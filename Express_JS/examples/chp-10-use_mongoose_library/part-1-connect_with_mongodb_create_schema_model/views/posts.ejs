@@ -1,0 +1,30 @@
+<%- include("header.ejs") %>
+  <main>
+    <% if(message){ %>
+      <div class="flash-message"><%= message %></div>  
+    <% } %>
+    <h1>All Posts</h1>
+    <div>
+      <% for(let post of posts){ %>
+        <div>
+          <div>
+            <img src="/images/<%= post.post_image %>" alt="<%= post.post_title %>">
+          </div>
+          <div>
+            <h4><%= post.name %></h4>
+            <h5>(<%= new Date(post.createdAt).toLocaleDateString() %>)</h5>
+            <h2><%= post.title %></h2>
+            <p><%= post.post_description %></p>
+          </div>
+          <div>
+            <a href="/post/edit-post/<%= post._id.toString() %>" class="btn btn-success">Edit</a>
+            <form action="/post/delete-post" method="post">
+              <input type="hidden" name="postId" value="<%= post._id.toString() %>">
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </main>
+<%- include("footer.ejs") %>
