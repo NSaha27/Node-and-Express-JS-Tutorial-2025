@@ -1,0 +1,26 @@
+{
+  "name": "part-2-perform_first_crud_oprt",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.1",
+    "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}

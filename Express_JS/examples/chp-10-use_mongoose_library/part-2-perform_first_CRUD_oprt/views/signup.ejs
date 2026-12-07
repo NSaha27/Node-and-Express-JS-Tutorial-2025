@@ -1,0 +1,45 @@
+<%- include("./header.ejs") %>
+        <li class="nav-item"><a href="#" class="nav-link">Products</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Contact Us</a></li>
+        <li class="nav-item"><a href="/user/login" class="nav-link">Log In</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="main">
+    <h1>Sign Up</h1>
+    <div class="">
+      <p>*enter the following details</p>
+      <div>
+        <form action="/user/signup" method="post">
+          <div class="form-group"><label for="name" class="form-label">Name</label><input type="text" name="name" id="name" placeholder="enter your name" class="form-control"></div>
+          <div class="form-group"><label for="gender" class="form-label">Gender</label>
+            <div class="">
+              <span class="">
+                <input type="radio" name="gender" id="male" value="M" class="form-control">
+                <label for="male" class="">Male</label>
+              </span>
+              <span class="">
+                <input type="radio" name="gender" id="female" value="F" class="form-control">
+                <label for="female" class="">Female</label>
+              </span>
+              <span class="">
+                <input type="radio" name="gender" id="other" value="O" class="form-control">
+                <label for="other" class="">Other</label>
+              </span>
+            </div>
+          </div>
+          <div class="form-group"><label for="" class="form-label">Address</label><textarea name="address" id="address" class="form-control"></textarea></div>
+          <div class="form-group"><label for="phone" class="form-label">Phone</label><input type="text" name="phone" id="phone" class="form-control"></div>
+          <div class="form-group"><label for="email" class="form-label">Email</label><input type="email" name="email" id="email" class="form-control"></div>
+          <div class="form-group"><label for="password" class="form-label">Password</label><input type="password" name="password" id="password" class="form-control"></div>
+          <div class="form-group"><label for="confirm-password" class="form-label">Confirm Password</label><input type="password" name="confirm-password" id="confirm-password" class="form-control"></div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-success">Sign Up</button>
+          </div>
+        </form>
+      </div>
+      <p>Or</p>
+      <p>already registered? <a href="/user/login">Log In</a></p>
+    </div>
+  </main>
+<%- include("./footer.ejs") %>

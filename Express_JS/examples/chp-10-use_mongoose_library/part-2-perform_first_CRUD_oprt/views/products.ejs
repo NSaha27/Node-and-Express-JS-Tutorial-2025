@@ -1,0 +1,54 @@
+<%- include("./header.ejs") %>
+        <% if(isLoggedIn){ %>
+          <% if(role === "admin"){ %>
+            <li class="nav-item"><a href="/admin/dashboard" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="/admin/add-product" class="nav-link">Add Product</a></li>
+            <li class="nav-item"><a href="/admin/notifications" class="nav-link">Notifications</a></li>
+            <li class="nav-item"><a href="/admin/logout" class="nav-link">Log Out</a></li>
+          <% } else { %>
+            <li class="nav-item"><a href="/products" class="nav-link">Products</a></li>
+            <li class="nav-item"><a href="/user/account" class="nav-link">Account</a></li>
+            <li class="nav-item"><a href="/user/orders" class="nav-link">Orders</a></li>
+            <li class="nav-item"><a href="/user/cart" class="nav-link">Cart</a></li>
+            <li class="nav-item"><a href="/user/logout" class="nav-link">Log Out</a></li>
+          <% } %>
+        <% } else { %>
+          <li class="nav-item"><a href="/products" class="nav-link">Products</a></li>
+            <li class="nav-item"><a href="/contact" class="nav-link">Contact Us</a></li>
+            <li class="nav-item"><a href="/user/login" class="nav-link">Log In / Sign Up</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </header>
+  <main class="main">
+    <h1 class="">Products</h1>
+    <div class="">
+      <% for(let product of products){ %>
+        <div class="card">
+          <div class="card-header">
+            <img src="/images/<%= product.image %>" alt="<%= product.title %>">
+          </div>
+          <div class="card-body">
+            <h2 class="title"><%= product.title %></h2>
+            <h4 class="category"><%= product.category %></h4>
+            <p class="description"><%= product.description %></p>
+            <h4 class="in-stock"><% product.stock > 0 ? 'In stock' : 'Out of stock' %></h4>
+            <h3 class="price">Rs.<%= product.price %> only</h3>
+          </div>
+          <div class="card-footer">
+            <% if(role === "admin"){ %>
+              <a href="/admin/edit-product/<% product._id.toString() %>" class="btn btn-success">Edit</a>
+              <form action="/admin/delete-product" method="post">
+                <input type="hidden" name="Id" value="<%= product._id.toString() %>">
+                <button type="submit" class="btn btn-danger">Delete</button>
+              </form>
+            <% } else { %>
+              <a href="/user/add-to-wishlist/<%= product._id.toString() %>" class="btn btn-info <% if(product.stock === 0){ %>btn-disabled<% } %>">Add to Wishlist</a>
+              <a href="/user/add-to-cart/<%= product._id.toString() %>" class="btn btn-warning <% if(product.stock === 0){ %>btn-disabled<% } %>">Add to Cart</a>
+            <% } %>
+          </div>
+        </div>  
+      <% } %>
+    </div>
+  </main>
+<%- include("./footer.ejs") %>

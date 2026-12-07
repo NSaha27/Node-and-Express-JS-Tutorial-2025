@@ -1,0 +1,35 @@
+<%- include("./header.ejs") %>
+        <li class="nav-item"><a href="/products" class="nav-link">Products</a></li>
+        <li class="nav-item"><a href="/admin/logout" class="nav-link">Log Out</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="main">
+    <h1 class="">Add Product</h1>
+    <div class="">
+      <form action="/admin/add-product" method="post">
+        <div class="form-group"><label for="title" class="form-label">Title</label><input type="text" name="title" id="title" class="form-control" placeholder="enter product title"></div>
+        <div class="form-group"><label for="category" class="form-label">Category</label>
+          <select name="category" id="category">
+            <option value="" selected disabled>select an option</option>
+            <option value="saree">Saree</option>
+            <option value="kurti">Kurti</option>
+            <option value="churidar">Churidar</option>
+            <option value="shirt">Shirt</option>
+            <option value="tshirt">T-Shirt</option>
+            <option value="jeans">Jeans</option>
+            <option value="trousers">Trousers</option>
+            <option value="kids wear">Kids Wear</option>
+            <option value="inners">Inners</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="description" class="form-label">Description</label><textarea name="description" id="description" placeholder="enter product description"></textarea></div>
+        <div class="form-group"><label for="price" class="form-label">Price</label><input type="text" name="price" id="price" class="form-control" placeholder="enter product price" step="0.00"></div>
+        <div class="form-group"><label for="images" class="form-label">Images</label><input type="text" name="images" id="images" class="form-control" placeholder="enter image file name"></div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-success">Add</button>
+        </div>
+      </form>
+    </div>
+  </main>
+<%- include("./footer.ejs") %>
