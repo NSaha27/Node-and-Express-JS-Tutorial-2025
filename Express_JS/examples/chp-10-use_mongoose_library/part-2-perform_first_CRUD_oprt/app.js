@@ -1,6 +1,7 @@
 import express from "express";
 import session from "express-session";
 import path from "node:path/posix";
+import flash from "connect-flash";
 
 import { connectDB } from "./config/db.js";
 
@@ -18,17 +19,9 @@ app.use(session({
     maxAge: 60*60*1000
   }
 }));
+app.use(flash());
 app.set("view engine", "ejs");
 app.set("views", "views");
-app.use(session({
-  secret: env.SESSION_SECRET_KEY,
-  resave: false,
-  saveuninitialized: true,
-  cookie: {
-    httpOnly: true,
-    maxAge: 60*60*1000
-  }
-}));
 
 // middlewares
 app.use();
