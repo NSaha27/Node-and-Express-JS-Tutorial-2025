@@ -3,7 +3,6 @@ import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 
 import User from "../models/user.model.js";
-import Product from "../models/product.model.js";
 
 async function loadAdminSignupPage(req, res){
   const adminId = res.locals?.userId || null;
@@ -92,5 +91,21 @@ async function handleAdminLogin(req, res){
     console.error(err.message);
     req.flash("message", "*login failed!");
     res.redirect("/admin/login");
+  }
+}
+
+async function loadAdminDashboardPage(req, res){
+  const adminId = res.locals?.userId || null;
+  if(!adminId){
+    req.flash("message", "Please log in at first!");
+    return res.redirect("/admin/login");
+  }
+  const fileName = "dashboard.ejs";
+  try{
+    const message = req.flash("message") || "";
+    res.render(fileName, {pageURL: "/admin/dashboard", message: message});
+  }catch(err){
+    console.error("*unable to load the admin dahsboard page, error: " + err.message);
+    res.redirect("/404");
   }
 }

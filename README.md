@@ -258,3 +258,47 @@ Three main properties of the request object that will be required for any projec
 404 → Not Found
 
 500 → Internal Server Error
+
+**Connect PostgreSQL DBMS**
+
+## Install PostgreSQL in a Ubuntu System
+`sudo apt install postgresql`
+
+## Start a PostgreSQL server
+---
+### Step 1: Switch to the PostgreSQL superuser
+`sudo -i -u postgres`
+
+### Step 2: Open PostgreSQL
+`psql`
+
+### Step 3: Create a PostgreSQL role
+`CREATE ROLE niladri WITH LOGIN SUPERUSER CREATEDB CREATEROLE PASSWORD 'your_password';`
+
+N.B. replace your_password with your actual password
+
+### Step 4: Create a database
+`CREATE DATABASE niladri OWNER niladri;`
+
+### Step 5: Exit PostgreSQL
+`\q`
+
+Then exit the PostgreSQL system user:
+`exit`
+
+### Step 6: Test your connection
+`psql`
+
+You should successfully enter the PostgreSQL interactive terminal.
+
+You can verify your connection using:
+`SELECT current_user, current_database();`
+
+### Other important commands 
+
+`psql -U niladri -d niladri` - Connect to a database
+`\l` - List databases
+`\du` - List database roles
+`\dt` - List tables
+`\c database_name` - Connect to another database
+`\q` - Exit PostgreSQL
