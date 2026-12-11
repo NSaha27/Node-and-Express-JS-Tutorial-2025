@@ -2,6 +2,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 
+import Product from "../models/product.model.js";
 import User from "../models/user.model.js";
 
 async function loadAdminSignupPage(req, res){
@@ -107,5 +108,43 @@ async function loadAdminDashboardPage(req, res){
   }catch(err){
     console.error("*unable to load the admin dahsboard page, error: " + err.message);
     res.redirect("/404");
+  }
+}
+
+async function loadAddProductPage(req, res){
+  const adminId = res.locals?.userId || null;
+  if(!adminId){
+    req.flash("message", "*please login at first!");
+    return res.redirect("/admin/login");
+  }
+  const fileName = "addProduct.ejs";
+  try{
+    const message = req.flash("message");
+    res.render(fileName, {pageURL: "/admin/add-product", message: message});
+  }catch(err){
+    console.error("*unable to load the add product page, error: " + err.message);
+    res.redirect("/404");
+  }
+}
+
+async function handleAddProduct(req, res){
+  const reqBody = req.body;
+  if(reqBody.title.length === 0 || reqBody.sku.length === 0 || reqBody.category.length === 0 || reqBody.description.length === 0 || reqBody.price.length === 0 || reqBody.image.length === 0 || reqBody.stock.length === 0){
+    req.flash("message", "*all fields are required!");
+    return res.redirect("/admin/add-product");
+  }
+  try{
+    const productFound = await Product.findOne({sku: reqBody.sku});
+    if(productFound){
+      req.flash("message", "*product already exists!");
+      return res.redirect("/admin/add-product");
+    }
+    const result = await Product.insertOne(reqBody);
+    req.flash("message", `*product (${result.insertedId}) has been added!`);
+    res.redirect("/admin/add-product");
+  }catch(err){
+    console.error(err.message);
+    req.flash("message", "*unable to add the product!");
+    res.redirect("/admin/add-product");
   }
 }
