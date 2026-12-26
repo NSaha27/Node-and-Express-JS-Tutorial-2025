@@ -38,7 +38,7 @@ async function handleAdminSignup(req, res){
     }
     const saltRound = 10;
     const encryptedPassword = await bcrypt.hash(reqBody.password, saltRound);
-    const result = await User.insertOne({name: reqBody.name, gender: reqBody.gender, address: reqBody.address, phone: reqBody.phone, email: reqBody.email, password: encryptedPassword});
+    const result = await User.insertOne({name: reqBody.name, gender: reqBody.gender, address: reqBody.address, phone: reqBody.phone, email: reqBody.email, password: encryptedPassword, role: "admin", cart: []});
     req.flash("message", `*registration successful! your admin Id is "${result.insertedId}"`);
     res.redirect("/admin/login");
   }catch(err){
@@ -140,7 +140,7 @@ async function handleAddProduct(req, res){
       return res.redirect("/admin/add-product");
     }
     const result = await Product.insertOne(reqBody);
-    req.flash("message", `*product (${result.insertedId}) has been added!`);
+    req.flash("message", `*product (Id: ${result.insertedId}) has been added!`);
     res.redirect("/admin/add-product");
   }catch(err){
     console.error(err.message);
@@ -148,3 +148,79 @@ async function handleAddProduct(req, res){
     res.redirect("/admin/add-product");
   }
 }
+
+async function loadEditProductPage(req, res){
+  const adminId = res.locals?.userId || null;
+  if(!adminId){
+    req.flash("message", "*please log in at first!");
+    return res.redirect("/admin/login");
+  }
+  const sku = req.query("sku");
+  let product;
+  try{
+    product = await Product.findOne({sku: sku});
+  }catch(err){
+    console.error("*unable to find the product, error: ", err.message);
+    return res.redirect("/products");
+  }
+  const fileName = "editProduct.ejs";
+  try{
+    const message = req.flash("message") || "";
+    res.render(fileName, {pageURL: "/admin/edit-product", message: message, product: product});
+  }catch(err){
+    console.error("*unable to load the page, error: ", err.message);
+    res.redirect("/404");
+  }
+}
+
+async function handleEditProduct(req, res){
+  const reqBody = req.body;
+  if(reqBody.title.length === 0 || reqBody.sku.length === 0 || reqBody.category.length === 0 || reqBody.description.length === 0 || reqBody.price.length === 0 || reqBody.image.length === 0){
+    req.flash("message", "*all fields are required!");
+    return res.redirect("/admin/edit-product");
+  }
+  try{
+    const updatedReqBody = {...reqBody, price: Number(reqBody.price)};
+    const result = await Product.findOneAndUpdate({sku: updatedReqBody.sku}, {$set: {title: updatedReqBody.title, sku: updatedReqBody.sku, category: updatedReqBody.category, description: updatedReqBody.description, price: updatedReqBody.price, image: updatedReqBody.image}});
+
+    console.log(`Product has been updated with Id ${result.insertedId}`);
+    req.flash("message", "*the product has been updated successfully!");
+    res.redirect(`/admin/edit-product?sku=${encodeURIComponent(updatedReqBody.sku)}`);
+  }catch(err){
+    console.error(err.message);
+    req.flash("message", "*unable to update the product!");
+    res.redirect("/products");
+  }
+}
+
+async function handleDeleteProduct(req, res){
+  const {sku} = req.body;
+  if(sku.length === 0){
+    req.flash("message", "*product sku is required!");
+    return res.redirect("/products");
+  }
+  try{
+    const result = await Product.findOneAndDelete({sku: sku});
+
+    console.log(`Product has been deleted with Id ${result.deletedId}`);
+    req.flash("message", "*product has been deleted!");
+    res.redirect("/products");
+  }catch(err){
+    console.error(err.message);
+    req.flash("message", "*unable to delete the product!");
+    res.redirect("/products");
+  }
+}
+
+export {
+  loadAdminSignupPage,
+  handleAdminSignup,
+  loadAdminLoginPage,
+  handleAdminLogin,
+  loadAdminDashboardPage,
+  loadAddProductPage,
+  handleAddProduct,
+  loadEditProductPage,
+  handleEditProduct,
+  handleDeleteProduct,
+};
