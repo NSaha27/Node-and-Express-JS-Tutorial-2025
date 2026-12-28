@@ -134,7 +134,7 @@ async function handleAddProduct(req, res){
     return res.redirect("/admin/add-product");
   }
   try{
-    const productFound = await Product.findOne({sku: reqBody.sku});
+    const productFound = await Product.findOne({_id: new mongoose.Types.ObjectId(reqBody._id)});
     if(productFound){
       req.flash("message", "*product already exists!");
       return res.redirect("/admin/add-product");
@@ -155,10 +155,10 @@ async function loadEditProductPage(req, res){
     req.flash("message", "*please log in at first!");
     return res.redirect("/admin/login");
   }
-  const sku = req.query("sku");
+  const id = req.query("id");
   let product;
   try{
-    product = await Product.findOne({sku: sku});
+    product = await Product.findOne({_id: new mongoose.Types.ObjectId(id)});
   }catch(err){
     console.error("*unable to find the product, error: ", err.message);
     return res.redirect("/products");
@@ -181,11 +181,11 @@ async function handleEditProduct(req, res){
   }
   try{
     const updatedReqBody = {...reqBody, price: Number(reqBody.price)};
-    const result = await Product.findOneAndUpdate({sku: updatedReqBody.sku}, {$set: {title: updatedReqBody.title, sku: updatedReqBody.sku, category: updatedReqBody.category, description: updatedReqBody.description, price: updatedReqBody.price, image: updatedReqBody.image}});
+    const result = await Product.findOneAndUpdate({_id: new mongoose.Types.ObjectId(updatedReqBody._id)}, {$set: {title: updatedReqBody.title, sku: updatedReqBody.sku, category: updatedReqBody.category, description: updatedReqBody.description, price: updatedReqBody.price, image: updatedReqBody.image}});
 
     console.log(`Product has been updated with Id ${result.insertedId}`);
     req.flash("message", "*the product has been updated successfully!");
-    res.redirect(`/admin/edit-product?sku=${encodeURIComponent(updatedReqBody.sku)}`);
+    res.redirect(`/admin/edit-product?Id=${encodeURIComponent(updatedReqBody._id)}`);
   }catch(err){
     console.error(err.message);
     req.flash("message", "*unable to update the product!");
@@ -194,13 +194,13 @@ async function handleEditProduct(req, res){
 }
 
 async function handleDeleteProduct(req, res){
-  const {sku} = req.body;
+  const {_id} = req.body;
   if(sku.length === 0){
-    req.flash("message", "*product sku is required!");
+    req.flash("message", "*product id is required!");
     return res.redirect("/products");
   }
   try{
-    const result = await Product.findOneAndDelete({sku: sku});
+    const result = await Product.findOneAndDelete({_id: new mongoose.Types.ObjectId(_id)});
 
     console.log(`Product has been deleted with Id ${result.deletedId}`);
     req.flash("message", "*product has been deleted!");

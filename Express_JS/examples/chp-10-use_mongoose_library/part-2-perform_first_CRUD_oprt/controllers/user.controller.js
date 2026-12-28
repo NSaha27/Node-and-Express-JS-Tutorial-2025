@@ -156,9 +156,8 @@ async function handleAddToCart(req, res) {
   }
   try {
     const userCart = await User.findOne(
-      { _id: new mongoose.Types.ObjectId(userId) },
-      { cart: 1 },
-    );
+      { _id: new mongoose.Types.ObjectId(userId) }
+    ).select("cart -_id");
     const updatedUserCart = { ...userCart };
     if (!Object.keys(updatedUserCart).includes(reqBody.prodId)) {
       updatedUserCart[reqBody.prodId] = 1;
@@ -191,10 +190,9 @@ async function loadUserCartPage(req, res) {
   let userCart;
   try {
     userCart =
-      (await User.findOne(
-        { _id: new mongoose.Types.ObjectId(userId) },
-        { cart: 1 },
-      ));
+      await User.findOne(
+        { _id: new mongoose.Types.ObjectId(userId) }
+      ).select("cart -_id");
   } catch (err) {
     console.error(err.message);
     req.flash("message", "*unable to fetch your cart information!");
@@ -261,9 +259,8 @@ async function handleDecrementFromCart(req, res) {
   }
   try {
     const userCart = await User.findOne(
-      { _id: new mongoose.Types.ObjectId(userId) },
-      { cart: 1 },
-    );
+      { _id: new mongoose.Types.ObjectId(userId) }
+    ).select("cart -_id");
     const updatedUserCart = { ...userCart };
     if (updatedUserCart[reqBody.prodId] > 1) {
       updatedUserCart[reqBody.prodId] -= 1;
@@ -304,9 +301,8 @@ async function handleIncrementToCart(req, res) {
   }
   try {
     const userCart = await User.findOne(
-      { _id: new mongoose.Types.ObjectId(userId) },
-      { cart: 1 },
-    );
+      { _id: new mongoose.Types.ObjectId(userId) }
+    ).select("cart -_id");
     const updatedUserCart = { ...userCart };
     if (updatedUserCart[reqBody.prodId] < 4) {
       updatedUserCart[reqBody.prodId] += 1;
@@ -350,9 +346,8 @@ async function handleDeleteProductFromCart(req, res) {
   }
   try {
     const userCart = await User.findOne(
-      { _id: new mongoose.Types.ObjectId(userId) },
-      { cart: 1 },
-    );
+      { _id: new mongoose.Types.ObjectId(userId) }
+    ).select("cart -_id");
     const updatedUserCart = { ...userCart };
     if(!Object.keys(updatedUserCart).includes(reqBody.prodId)){
       return res.redirect(
